@@ -1,0 +1,219 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>DealRadar 2.0 | Restaurant intelligence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#132e30;font:15px/1.5 system-ui,sans-serif}header{background:#092e32;color:white}nav,main{max-width:1260px;margin:auto;padding:18px 32px}main{padding-top:30px}nav,.row,.tabs,.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav,.row{justify-content:space-between}nav strong{font-size:22px;letter-spacing:-1px}nav i{color:#b8ffbc;font-style:normal}small,.tag,summary{font-size:12px;font-weight:650}nav small{color:#bcdfd9}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.6px}h2{letter-spacing:-.7px}p,small{color:#52676b}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #d4dfde;background:white;padding:10px 14px;border-radius:10px;max-width:100%}button,summary,select{cursor:pointer}button:hover,button:focus-visible{outline:2px solid #39aa91}button:disabled{opacity:.6;cursor:default}.primary,.on{background:#0b605b;color:white;border-color:transparent}button{font-weight:600;font-size:14px}nav button{background:#184347;color:white;border:none}.tabs{gap:6px;margin:18px 0;border-bottom:1px solid #d4dfde}.tabs button{border:none;background:none;color:#53676a;border-radius:0;padding:12px}.tabs .on{color:#00675d;border-bottom:3px solid}.grid,.stats{display:grid;gap:18px;grid-template-columns:minmax(0,41fr) minmax(0,59fr);align-items:start}.stats{grid-template-columns:repeat(4,1fr);margin:18px 0;align-items:stretch}article,.stat,details{border:1px solid #dce4e3;border-radius:17px;background:white;padding:22px;box-shadow:0 3px 6px #133c3704;overflow-wrap:anywhere}.stat{padding:16px 20px}.stat b{display:block;font-size:26px;letter-spacing:-1px}.stat:last-child{background:#0d3c40;color:#b3ffcb}.stat:last-child small{color:#dfefed}.tag{display:inline-block;padding:5px 10px;background:#e2f5ed;color:#12634f;border-radius:8px}.amber{background:#fff0d5;color:#84440a}.gray{color:#59676e;background:#edf1f4}.map{position:relative;overflow:hidden;margin:-22px -22px 14px;background:#e4eee7}.map svg{display:block;width:100%}.pin{position:absolute;transform:translate(-50%,-50%);border:3px solid white;border-radius:50%;background:#0d4742;color:white;padding:0;width:34px;height:34px;box-shadow:0 2px 7px #152d3650}.pin.on{background:#e95728;box-shadow:0 0 0 8px #e9572826}.item{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;padding:13px 10px;margin-top:7px}.item.on{color:#114843;border-color:#88bfb0;background:#edf9f4}.item small{display:block;font-weight:400}.num{background:#e1ebe9;border-radius:9px;padding:7px 11px}.item.on .num{background:#0b605b;color:white}.signal{border-top:1px solid #e4ebea;padding:14px 0}.signal p{font-size:14px;margin:7px 0 0}.tint{padding:18px;background:#eaf4f1;border-radius:12px;margin:12px 0}.tint p{margin:0;color:#214f4b}a{color:#08645b}details{margin:16px 0}summary{font-size:15px}textarea{width:100%;min-height:165px;margin:10px 0}label{display:block;font-size:14px;margin:10px 0}label input{display:block;width:100%}.track{height:12px;background:#edf3f1;border-radius:8px;overflow:hidden;margin:10px 0 20px}.fill{background:#13957a;height:100%}.bar{display:flex;height:30px;margin:8px 0 18px}.bar span{display:block}.metric{font-size:40px;letter-spacing:-2px}#status{font-size:14px;color:#335755;margin-top:8px}dialog{width:min(95%,530px);color:inherit;border:none;padding:26px;border-radius:18px}dialog::backdrop{background:#05232999}.wide{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:14px;border-bottom:1px solid #dae6e5}th{font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{margin:24px 0;color:#597171;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:100%}.stats{grid-template-columns:1fr 1fr;gap:9px}main,nav{padding:15px}.stat{padding:13px}.tabs button{padding:10px 5px;font-size:13px}nav small{display:none}.tools input{min-width:0;flex:1}.tabs{gap:9px}.tools{gap:7px}.tools button{padding:10px}.map svg{max-height:300px}.grid>*{min-width:0}}
+@media print{header,.tabs,.stats,.tools,button,select,details,aside,footer,#status,.hide{display:none!important}.grid{display:block}body{background:white}article{border:none}textarea{display:none}}
+</style>
+<header><nav><strong><i>◎</i> DealRadar <i>2.0</i></strong><small>RESTAURANT INTELLIGENCE</small><div class=tools><small id=mode>Offline</small><button onclick="el('manual').showModal()">＋ Add audit</button></div></nav></header>
+<main>
+<div class=row><div><small>PROSPECT RESEARCH &nbsp; / &nbsp; WORKSPACE</small><h1>Opportunity desk</h1></div><div class=tools><input id=city value=Toronto size=17 maxlength=70 aria-label=Market><button class=primary id=live disabled>Live scan</button></div></div>
+<div class=row><select id=set aria-label="Evidence set"><option>Toronto · Published excerpts</option><option>Practice · Fictional</option><option>Manual audits</option><option>Live results</option></select><div id=status role=status>Curated website excerpts · No live requests</div></div>
+<div class=stats id=stats></div>
+<div class=tabs id=tabs></div><div id=view></div>
+<footer>DealRadar 2.0 &nbsp; / &nbsp; Local session only. Export before refreshing. No automated outreach.</footer>
+</main>
+<dialog id=manual><form id=form><div class=row><h2>Add evidence</h2><button type=button onclick="el('manual').close()">Close</button></div><label>Restaurant<input id=name required maxlength=90></label><label>Public source<input id=url type=url pattern="https://.+" required placeholder="https://…"></label><label>Public statements only<textarea id=text required maxlength=16000></textarea></label><button class=primary>Analyze locally</button></form></dialog>
+<script>
+const el=id=>document.getElementById(id), rules=[
+['Ordering',40,/no online order|online ordering (is )?(unavailable|not available)|orders? (by phone only|only by phone)|phone orders only/i,'a mobile pickup order form','completed pickup orders'],
+['Reservations',35,/no online (booking|reservation)|reservations? (by phone only|only by phone)|only accept reservations by phone|call (us )?to (book|reserve)|phone reservations only/i,'a reservation request page with staff confirmation','confirmed reservations'],
+['Call handling',25,/miss(ed)? (your )?calls?|leave (us )?a (message|voicemail)|cannot answer|unable to answer/i,'a callback queue for busy shifts','callbacks completed within one hour']];
+let data=[],selected;
+function analyze(name,url,text){
+ const clean=text.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*_#]/g,'').replace(/[ \t]+/g,' ')
+ const lines=clean.split(/\n|(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean)
+ const positive=[/order (online|for pickup)|online ordering (is )?available|order here/i,/book (your )?(table )?on-?line|online through opentable|reserve (a table )?online|book a table online/i,null]
+ const valid=s=>!/(no longer|do not|don.t|never|no need to|unavailable|not available|cannot|can.t|unable to)/i.test(s)
+ const hits=rules.map(([title,weight,re,offer,kpi],i)=>{
+ let quote=lines.find(s=>re.test(s)&&!/(no longer|do not|don.t|never|no need to|no missed calls)/i.test(s))
+ const active=positive[i]&&lines.find(s=>positive[i].test(s)&&valid(s)&&!/(can not|not possible|no online)/i.test(s))
+ return {title,weight,offer,kpi,quote,active,points:quote&&!active?weight:0}
+ })
+ const group=lines.find(s=>valid(s)&&/\b(call|email|phone)\b/i.test(s)&&/large (group|part)|parties of \d|groups? of \d|group (booking|reservation)/i.test(s))
+ if(group)hits.push({title:'Group requests',quote:group,points:0,review:true})
+ const score=hits.reduce((v,h)=>v+h.points,0)
+ return {name:name.replace(/^contact( us)?\s*[-–—|]\s*/i,''),url,hits,score,group}
+}
+function node(parent,tag,text,cls){let n=document.createElement(tag);n.textContent=text||'';if(cls)n.className=cls;parent.append(n);return n}
+const reference=
+[
+  {
+    "label": "Cold discovery",
+    "trace": [
+      {
+        "endpoint": "search",
+        "provider": "exa",
+        "status": 200,
+        "ms": 2150
+      },
+      {
+        "endpoint": "call",
+        "route": "exa:post:/search",
+        "status": 200,
+        "ms": 2755
+      },
+      {
+        "endpoint": "search",
+        "provider": "firecrawl",
+        "status": 200,
+        "ms": 2327
+      },
+      {
+        "warning": "Selected Firecrawl /scrape"
+      },
+      {
+        "endpoint": "call",
+        "route": "firecrawl:post:/scrape",
+        "status": 200,
+        "ms": 4054
+      }
+    ],
+    "ms": 11468,
+    "count": 3
+  },
+  {
+    "label": "Route replay",
+    "trace": [
+      {
+        "cached": "exa/search"
+      },
+      {
+        "endpoint": "call",
+        "route": "exa:post:/search",
+        "status": 200,
+        "ms": 2761
+      },
+      {
+        "cached": "firecrawl/v1/scrape"
+      },
+      {
+        "endpoint": "call",
+        "route": "firecrawl:post:/scrape",
+        "status": 200,
+        "ms": 1939
+      }
+    ],
+    "ms": 4780,
+    "count": 3
+  }
+];const sets=[[
+['Lee Restaurant','https://leerestaurant.com/contact-us/','Online through OpenTable or by telephone.\nplease email events@susur.com for parties of 12 or more','497 Richmond St W',78,74],
+['Oxtail Pho & Banh Mi','https://oxtailpho.ca/contact/','Call 416-537-0188 for take-out or large group reservations.\nOrder for Pickup','814 Dundas St W',54,41],
+['Le Baratin','https://www.lebaratin.ca/','Book your table on-line & visit our bottle shop','1600 Dundas St W',18,34]
+].map(([n,u,t,address,x,y])=>({...analyze(n,u,t),address,x,y,source:'Published excerpt · 31 Dec 2026'})),
+[['Juniper Quay','Phone orders only. Call us to reserve.'],['Cedar & Fig','Reservations by phone only. Leave a voicemail.'],['Lark Kitchen','Book online.']].map(([n,t])=>({...analyze(n,'',t),source:'Fictional example'})),[],[]]
+const view=el('view'),runs=[],pages=['Research','Compare','Proposal','Performance']
+let page=0,index=0,ai=false,available=false
+const current=()=>sets[el('set').selectedIndex]
+const pick=()=>current()[index]
+function btn(p,t,fn,c=''){let b=node(p,'button',t,c);b.onclick=fn;return b}
+function go(i){page=i;render()}
+const row=p=>node(p,'div','','row'),tag=(p,t,c='')=>node(p,'span',t,'tag '+c)
+function label(d){return d.score?'Review signal':d.group?'Group enquiries':'Hold outreach'}
+function status(h){return !h?'Unknown':h.review?'Check with staff':h.active&&h.quote?'Mixed evidence':h.active?'Available':h.points?'Review constraint':'Unknown'}
+function coverage(d){return Math.round(100*d.hits.filter(h=>!h.review&&(h.quote||h.active)).length/3)}
+function save(file,value){const a=document.createElement('a');a.download=file;a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function map(p){
+ const box=node(p,'div','','map')
+ box.innerHTML='<svg viewBox="0 0 500 220" aria-label="Schematic of Toronto west"><defs><pattern id="streets" width="43" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(9)"><path d="M0 28V0H43" fill="none" stroke="white" stroke-width="5"/></pattern></defs><rect width="500" height="220" fill="url(#streets)"/><path fill="#bbdabe" d="M153 99l72 11-9 57-72-11zM370 20l48 8-6 33-48-8z"/><path d="M0 60L150 84 218 82 500 128M0 121L500 201M320 0L285 220M104 0L68 220" fill="none" stroke="white" stroke-width="10"/><path d="M0 60L150 84 218 82 500 128M0 121L500 201M320 0L285 220M104 0L68 220" fill="none" stroke="#c0cfca" stroke-width="2"/><path d="M0 172Q190 176 210 221H0" fill="#a4d8df"/><g font-size="12" fill="#50716c" font-weight="600"><text x="23" y="32">TORONTO WEST</text><text x="134" y="69">Dundas St W</text><text x="330" y="207">Richmond St W</text><text x="449" y="27">↑ N</text></g></svg>'
+ current().forEach((d,i)=>{let b=btn(box,String(i+1),()=>{index=i;render()},'pin '+(i===index?'on':''));b.style.left=d.x+'%';b.style.top=d.y+'%';b.title=d.name;b.setAttribute('aria-label',d.name+' map pin')})
+ node(p,'small','Approximate locations · Schematic, not to scale')
+}
+function render(){
+ el('tabs').replaceChildren();pages.forEach((t,i)=>btn(el('tabs'),t,()=>go(i),page===i?'on':''))
+ let list=current(),d=pick(),stats=el('stats');stats.replaceChildren();view.replaceChildren()
+ for(let [k,v] of [['Businesses',list.length],['Review signals',list.filter(x=>x.score).length],['Group enquiries',list.filter(x=>x.group).length],['1.1 benchmark · time saved','58.32%']]){
+ const a=node(stats,'div','','stat');node(a,'small',k);node(a,'b',String(v))}
+ if(page===3)return performanceView()
+ if(!d){node(view,'article',el('set').selectedIndex===2?'Choose Add audit to enter a public statement.':'No live results yet. Use the local live server or switch to published excerpts.');return}
+ if(page===1)return compare(list)
+ const g=node(view,'div','','grid'),aside=node(g,'aside'),left=node(aside,'article')
+ if(d.address)map(left)
+ else node(left,'h3','Restaurants')
+ list.forEach((x,i)=>{const b=btn(left,'',()=>{index=i;render()},'item '+(index===i?'on':''));node(b,'span',String(i+1),'num');let v=node(b,'span',x.name);node(v,'small',label(x))})
+ const p=node(g,'article');const head=row(p);node(head,'small',d.source);tag(head,label(d),d.group?'amber':'gray')
+ node(p,'h2',d.name)
+ if(d.url){const link=node(p,'a',d.address||new URL(d.url).hostname);link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';link.append(' ↗')}
+ if(page===2)return proposal(p,d)
+ const sub=row(p);node(sub,'p','Evidence coverage');node(sub,'b',coverage(d)+'%')
+ node(node(p,'div','','track'),'div','','fill').style.width=coverage(d)+'%'
+ d.hits.forEach(h=>{const s=node(p,'div','','signal'),r=row(s);node(r,'strong',h.title);tag(r,status(h),h.quote?'amber':h.active?'':'gray');for(let q of [h.active,h.quote])if(q)node(s,'p','“'+q+'”')})
+ const box=node(p,'div','','tint');node(box,'b',d.score?'Pilot to validate':d.group?'Ask before proposing':'Hold outreach');node(box,'p',advice(d))
+ const actions=row(p);btn(actions,'Review proposal →',()=>go(2),'primary');btn(actions,'Print audit',()=>window.print());btn(actions,'Export audits',()=>save('audits.json',list))
+ const about=node(p,'details');node(about,'summary','How to interpret this audit');node(about,'p','Coverage counts how many of ordering, reservations and calls have a matching statement. English rules assign review points for ordering (40), booking (35) and phone constraints (25). Conflicting evidence earns no points. Group instructions are questions only. Check the sources. These indicators do not predict buying intent.');node(about,'b','Review points · '+d.score+'/100')
+}
+function advice(d){let h=d.hits.find(h=>h.points);return h?'Test '+h.offer+' for two weeks and compare '+h.kpi+' with the prior two weeks.':d.group?'How does the team track group requests received by '+(/email/i.test(d.group)?'email':'phone')+'? Check response time before suggesting a change.':'No explicit constraint found. Verify any unknowns before recommending a service.'}
+function compare(list){
+ const p=node(view,'article','', 'wide');node(p,'h2','Service comparison');node(p,'p','Published information varies by page. Unknown means the available text was inconclusive.')
+ const table=node(p,'table'),tr=node(table,'tr')
+ for(const k of ['Restaurant','Ordering','Reservations','Calls','Group requests','Coverage'])node(tr,'th',k)
+ list.forEach((d,i)=>{const t=node(table,'tr');btn(node(t,'td'),d.name,()=>{index=i;go(0)});for(let j=0;j<4;j++)node(t,'td',status(d.hits[j]));node(t,'td',coverage(d)+'%')})
+ btn(p,'Print comparison',()=>print())
+}
+function proposal(p,d){
+ const evidence=d.hits.find(h=>h.points)?.quote||d.group
+ if(!evidence)node(p,'p','Outreach on hold. Add a documented constraint before drafting.')
+ else{
+ node(p,'p','“'+evidence.slice(0,400)+'”','tint')
+ const draft=node(p,'textarea');draft.setAttribute('aria-label','Editable draft')
+ draft.value=d.draft??('Hello '+d.name+' team,\n\nI saw your note about '+(d.score?d.hits.find(h=>h.points).title.toLowerCase():'group requests')+'. '+(d.score?'Would you be interested in a small pilot? '+advice(d):advice(d).split('?')[0]+'? Would a simple enquiry tracker help, or is the current process working well?'))
+ draft.oninput=()=>d.draft=draft.value
+ const text=node(p,'small','Template · Editable · Never sent automatically')
+ const a=row(p)
+ if(ai)btn(a,'Draft with local AI',async e=>{
+ const b=e.target;b.disabled=true;text.textContent='Generating locally…'
+ try{const x=await fetch('/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.name,evidence:evidence.slice(0,400)})}).then(r=>r.json());if(!x.draft)throw Error();draft.value=d.draft=x.draft;text.textContent='Local AI · Check claims before use'}catch{text.textContent='Local model unavailable. Existing text preserved.'}finally{b.disabled=false}
+ })
+ btn(a,'Save draft',()=>save('proposal.json',{business:d.name,source:d.url,evidence,draft:draft.value}))
+ }
+ node(p,'h3','Monthly revenue scenario');node(p,'p','Illustrative assumptions in CAD. Replace with actual figures. Gross sales only, before costs.')
+ const inputs=[['Enquiries per month',40],['Currently lost (%)',20],['Recoverable share (%)',25],['Average order (CAD)',80]].map(([label,v],i)=>{let a=node(node(p,'label',label),'input');a.type='number';a.min=0;a.max=i===1||i===2?100:1000000;a.value=d.params?.[i]??v;a.oninput=calc;return a})
+ const result=node(p,'div','','tint')
+ function calc(){if(inputs.some(i=>!i.value||!i.validity.valid)){result.textContent='Enter whole numbers and percentages from 0 to 100.';return}
+ let [n,l,r,v]=d.params=inputs.map(i=>Number(i.value));result.textContent=(n*l*r/10000).toFixed(2)+' recovered orders × $'+v+' = CAD $'+(n*l*r*v/10000).toFixed(2)+' / month'}
+ calc()
+}
+function performanceView(){
+ const p=node(view,'article');node(p,'small','EXPORTED TRACE · DEALRADAR 1.1 · TORONTO · SINGLE PAIR')
+ node(p,'h2','Route reuse benchmark')
+ const [cold,warm]=reference
+ node(p,'b',((cold.ms-warm.ms)/1000).toFixed(3)+' s saved','metric')
+ node(p,'p','Two discovery requests avoided. Provider response times also changed. This measures route caching only.')
+ node(p,'small','🟩 Discovery     🟦 Provider calls     ⬜ Other elapsed time')
+ for(let x of reference){
+ const r=row(p);node(r,'b',x.label);node(r,'b',x.ms+' ms · '+x.count+' candidates')
+ const bar=node(p,'div','','bar')
+ let other=x.ms
+ for(let [ep,color] of [['search','#189e7b'],['call','#337cc1'],['other','#d5dfe6']]){
+ let ms=ep==='other'?other:x.trace.filter(t=>t.endpoint===ep).reduce((n,t)=>n+t.ms,0);other-=ms;let s=node(bar,'span');s.style.width=ms/cold.ms*100+'%';s.style.background=color;s.title=ms+' ms'}
+ trace(p,x)
+ }
+ btn(p,'Save original benchmark',()=>save('benchmark.json',reference))
+ node(p,'h2','Current session')
+ if(!runs.length)node(p,'p','No live scans in this tab.')
+ for(let x of runs){node(p,'b',x.label+' · '+x.city+' · '+x.ms+' ms');trace(p,x)}
+ if(runs.length)btn(p,'Export session trace',()=>save('session.json',runs))
+}
+function trace(p,x){for(let t of x.trace)node(p,'pre',t.warning||t.cached&&'Cached · '+t.cached||[t.endpoint,t.route||t.provider,t.status,t.ms+' ms'].join(' · '))}
+el('form').onsubmit=e=>{e.preventDefault();let u=new URL(el('url').value);if(u.protocol!=='https:'||u.username||u.password)return alert('Use a public HTTPS URL without credentials.');sets[2].unshift({...analyze(el('name').value,u.href,el('text').value),source:'Manual audit'});e.target.reset();el('manual').close();choose(2)}
+function choose(i){el('set').selectedIndex=i;index=0;el('status').textContent=['Curated excerpts · No live requests','Fictional examples','Manually entered · Local only','Latest live results'][i];go(0)}
+el('set').onchange=()=>choose(el('set').selectedIndex)
+function setup(x){available=x.live&&x.remaining>=2;ai=!!x.ai;el('live').disabled=!available;el('mode').textContent=x.live?'Live enabled · '+x.remaining+' call attempts left':'Offline'}
+el('live').onclick=async()=>{
+ const city=el('city').value.trim()
+ if(!available||!city||!confirm('Search '+city+' using Produck? Up to two provider calls plus discovery. Credits may be charged.'))return
+ const start=performance.now();el('live').disabled=true
+ const timer=setInterval(async()=>{try{let x=await fetch('/status').then(r=>r.json());if(x.stage)el('status').textContent=x.stage+' · '+Math.floor((performance.now()-start)/1000)+'s'}catch{}},700)
+ el('status').textContent='Discovering routes…'
+ try{
+ let x=await fetch('/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({city,approved:true})}).then(r=>r.json())
+ let ms=Math.round(performance.now()-start),trace=x.trace||[]
+ runs.unshift({city,trace,ms,count:x.rows?.length||0,label:x.error?'Failed':trace.filter(t=>t.cached).length===2?'Route replay':'Discovery'})
+ if(x.error){el('status').textContent=x.error+' · Previous results retained';render()}
+ else{sets[3]=x.rows.map(t=>({...analyze(t.name,t.url,t.text),source:t.source}));choose(3);el('status').textContent=sets[3].length+' candidates · '+ms+' ms · '+x.rows[0].source+' · See Performance'}
+ if(Number.isInteger(x.remaining))setup({live:true,remaining:x.remaining,ai})
+ }catch{el('status').textContent='Server unavailable. Verify the local process.'}finally{clearInterval(timer)}
+}
+render()
+if(location.protocol==='http:')fetch('/status').then(r=>r.json()).then(setup).catch(()=>{})
+</script></html>
