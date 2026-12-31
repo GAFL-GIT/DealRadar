@@ -1,0 +1,63 @@
+[
+  {
+    "city": "Toronto",
+    "trace": [
+      {
+        "cached": "exa:post:/search"
+      },
+      {
+        "endpoint": "call",
+        "route": "exa:post:/search",
+        "status": 200,
+        "ms": 3138
+      },
+      {
+        "cached": "firecrawl:post:/scrape"
+      },
+      {
+        "endpoint": "call",
+        "route": "firecrawl:post:/scrape",
+        "status": 200,
+        "ms": 4402
+      }
+    ],
+    "ms": 7572,
+    "count": 3,
+    "label": "Route replay"
+  },
+  {
+    "city": "Toronto",
+    "trace": [
+      {
+        "endpoint": "search",
+        "provider": "exa",
+        "status": 200,
+        "ms": 1695
+      },
+      {
+        "endpoint": "call",
+        "route": "exa:post:/search",
+        "status": 200,
+        "ms": 2385
+      },
+      {
+        "endpoint": "search",
+        "provider": "firecrawl",
+        "status": 200,
+        "ms": 1441
+      },
+      {
+        "warning": "Selected Firecrawl /scrape"
+      },
+      {
+        "endpoint": "call",
+        "route": "firecrawl:post:/scrape",
+        "status": 200,
+        "ms": 1937
+      }
+    ],
+    "ms": 7575,
+    "count": 3,
+    "label": "Discovery"
+  }
+]
