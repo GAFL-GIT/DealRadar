@@ -1,0 +1,61 @@
+[
+  {
+    "label": "Cold discovery",
+    "trace": [
+      {
+        "endpoint": "search",
+        "provider": "exa",
+        "status": 200,
+        "ms": 2150
+      },
+      {
+        "endpoint": "call",
+        "route": "exa:post:/search",
+        "status": 200,
+        "ms": 2755
+      },
+      {
+        "endpoint": "search",
+        "provider": "firecrawl",
+        "status": 200,
+        "ms": 2327
+      },
+      {
+        "warning": "Selected Firecrawl /scrape"
+      },
+      {
+        "endpoint": "call",
+        "route": "firecrawl:post:/scrape",
+        "status": 200,
+        "ms": 4054
+      }
+    ],
+    "ms": 11468,
+    "count": 3
+  },
+  {
+    "label": "Route replay",
+    "trace": [
+      {
+        "cached": "exa/search"
+      },
+      {
+        "endpoint": "call",
+        "route": "exa:post:/search",
+        "status": 200,
+        "ms": 2761
+      },
+      {
+        "cached": "firecrawl/v1/scrape"
+      },
+      {
+        "endpoint": "call",
+        "route": "firecrawl:post:/scrape",
+        "status": 200,
+        "ms": 1939
+      }
+    ],
+    "ms": 4780,
+    "count": 3
+  }
+]
