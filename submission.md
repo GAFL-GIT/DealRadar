@@ -11,7 +11,7 @@ DealRadar helps a service team decide what to ask a restaurant before proposing 
 
 ## Direct Produck MCP integration
 
-DealRadar 2.1.1 asks Produck to discover Exa search, then executes it to find restaurant websites. It discovers Firecrawl scrape and executes it on the first candidate to collect additional evidence. In the [Toronto MCP run](evidence/toronto-mcp.json), all four tool requests returned HTTP 200. The scan returned three candidates in 9.763 seconds, including initialization. The app keeps Exa results if extraction fails and never automatically retries a paid request over REST.
+DealRadar 2.1.1 asks Produck to discover Exa search, then executes it to find restaurant websites. It discovers Firecrawl scrape and executes it on the first candidate to collect additional evidence. In the [Toronto MCP run](evidence/toronto-mcp.json), all four tool requests returned HTTP 200. The scan returned three candidates in 9.763 seconds, including initialization. In the [same-session replay](evidence/toronto-mcp-pair.json), DealRadar reused both routes and fetched fresh results from both providers. Tool calls fell from four to two. Replay returned three candidates in 5.190 seconds, a 46.84% reduction in elapsed time for this pair. This includes skipped session setup and faster provider responses. The app keeps Exa results if extraction fails and never automatically retries a paid request over REST.
 
 ## Earlier REST comparison and demo
 

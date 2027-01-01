@@ -4,7 +4,19 @@ DealRadar helps reviewers distinguish a documented restaurant service constraint
 
 ## Live MCP evidence
 
-The [Toronto session](evidence/toronto-mcp.json) recorded three candidates in 9.763 s. The client used Streamable HTTP at https://agentic.tryproduck.com/mcp. Both search calls and both execute calls returned HTTP 200. Firecrawl selected POST /scrape. This is a single discovery run. No MCP replay timing is claimed. Run `node verify.mjs` offline to check both exports. The video and historical comparisons below are from the earlier REST implementation.
+The [Toronto trace](evidence/toronto-mcp-pair.json) shows a cold start followed by replay in the same session. The client used Streamable HTTP at https://agentic.tryproduck.com/mcp.
+
+| Measure | Cold start | Replay |
+|---|---:|---:|
+| Elapsed | 9.763 s | 5.190 s |
+| Initialization and tool listing | 0.793 s | 0 s |
+| Route discovery | 3.334 s | 0 s |
+| Two execute calls | 5.603 s | 5.128 s |
+| Candidate count | 3 | 3 |
+
+Elapsed time fell by 4.573 s (46.84%) in this pair. DealRadar reused both route IDs and called Exa and Firecrawl again. All six tool calls returned HTTP 200. Setup and discovery account for 4.127 s of the difference. Execution time and other overhead also varied. Candidate identities and billing are absent from these traces.
+
+Run `node verify.mjs` offline to check replay against the [original scan](evidence/toronto-mcp.json). The video and historical comparisons below cover the earlier REST implementation.
 
 ## Start MCP mode with Node.js 24
 

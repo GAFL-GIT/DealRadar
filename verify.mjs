@@ -29,3 +29,18 @@ assert.deepEqual(mcp.trace.filter(t=>t.tool).map(t=>[t.tool,t.provider??t.route]
  ['search','exa'],['execute',routes[0]],['search','firecrawl'],['execute',routes[1]]
 ])
 console.log('MCP discovery',mcp.ms,'ms',mcp.count,'candidates')
+
+const pair=JSON.parse(readFileSync(new URL('evidence/toronto-mcp-pair.json',import.meta.url)))
+assert.equal(pair.length,2)
+const [replay,original]=pair
+assert.deepEqual(original,mcp)
+assert.equal(replay.label,'Route replay')
+assert.equal(replay.transport,'MCP')
+assert.equal(replay.city,mcp.city)
+assert.equal(replay.count,mcp.count)
+assert(!replay.trace.some(t=>t.failed))
+assert.deepEqual(replay.trace.map(t=>t.cached??[t.transport,t.endpoint,t.tool,t.route,t.status]),
+ routes.flatMap(route=>[route,['MCP','tools/call','execute',route,200]]))
+assert.equal(replay.ms,5190)
+assert.equal(mcp.ms,9763)
+console.log('Toronto MCP replay',replay.ms,'ms, reduction',mcp.ms-replay.ms,'ms',((1-replay.ms/mcp.ms)*100).toFixed(2)+'%')
