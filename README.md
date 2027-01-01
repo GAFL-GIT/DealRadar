@@ -1,4 +1,15 @@
-# DealRadar AI 2.0
+# DealRadar 2.1 | Direct MCP preview
+
+The new transport uses Streamable HTTP at https://agentic.tryproduck.com/mcp. It is tested against simulated servers only. The attached demo and Toronto evidence are from the 2.0 REST release. They do not verify MCP usage.
+
+1. Run **Check-MCP.cmd** on Windows or **node inspect-mcp.mjs** with PRODUCK_API_KEY in your environment. This sends initialize, initialized and tools/list only. No search or execute calls. Enter the key only at the masked local prompt. Review tool descriptions locally.
+2. Stop if an input format is unrecognized. Recognition is a compatibility estimate. Check the host's examples before using live mode. Code-only tools require a documented JSON encoding or supported helper syntax. Arbitrary server code is never run locally.
+3. When ready, **Start-MCP.cmd** runs a separate process at http://127.0.0.1:4176/. Alternatively set DEALRADAR_TRANSPORT=MCP, DEALRADAR_LIVE=YES and PORT=4176 in a shell with the key, then run node server.mjs. The button should read Live scan · MCP. It indicates configuration only. Confirming a scan may cost credits.
+4. Review Performance and export the session before refreshing. A full run should have search and execute for Exa and Firecrawl. Replay caches route IDs and still calls both providers. Authentication or schema failures never trigger a REST retry. A partial Exa result can survive extraction failure. Inspect warnings before reporting a full success.
+
+Run **node mcp-test.mjs** offline. Default transport remains REST. No hooks or history imports are needed to run this app. Contest verification is separate.
+
+## Original release instructions
 
 Extract the ZIP to a new folder. On Windows with Node.js 24 installed, open DealRadar and double-click Start.cmd. Leave the window open. If the browser opens too early, refresh http://127.0.0.1:4174/ once the server starts. Stop with Ctrl+C. Version 1.2 can stay on port 4173.
 
@@ -6,7 +17,7 @@ For offline review, you can also open public/index.html directly. No package ins
 
 ## Optional server features
 
-In PowerShell inside DealRadar, run node server.mjs instead of Start.cmd for custom settings. Open http://127.0.0.1:4174/ manually. Keep credentials in the server environment only. Live mode requires both PRODUCK_API_KEY and DEALRADAR_LIVE set to YES for the latter. Provider calls can cost credits. The six-attempt limit resets per server process and is not a spending cap. Start.cmd disables live scans.
+In PowerShell inside DealRadar, run node server.mjs instead of Start.cmd for custom settings. Open http://127.0.0.1:4174/ manually. Keep credentials in the server environment only. Live mode requires PRODUCK_API_KEY and DEALRADAR_LIVE=YES. Provider calls can cost credits. The six-attempt limit resets per server process and is not a spending cap. Start.cmd disables live scans.
 
 Drafts use templates by default. For optional local drafting set DEALRADAR_MODEL to an installed local Ollama model name before starting the server. This requires Ollama running locally on port 11434. Review generated text against the source before use.
 

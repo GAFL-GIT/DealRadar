@@ -1,3 +1,4 @@
+import {router} from './mcp.mjs'
 import http from 'node:http'
 import {readFileSync} from 'node:fs'
 import {performance} from 'node:perf_hooks'
@@ -5,6 +6,9 @@ const page=readFileSync(new URL('public/index.html',import.meta.url))
 const port=Number(process.env.PORT||4174),host='127.0.0.1:'+port
 const key=process.env.PRODUCK_API_KEY
 const live=process.env.DEALRADAR_LIVE==='YES'&&!!key
+const transport=(process.env.DEALRADAR_TRANSPORT||'REST').toUpperCase()
+if(!['MCP','REST'].includes(transport))throw Error('Choose MCP or REST')
+const client=transport==='MCP'?router(key):null
 const cache=new Map()
 let stage=""
 const model=process.env.DEALRADAR_MODEL
@@ -14,6 +18,7 @@ function publicUrl(raw){
 }
 async function post(endpoint,payload,trace){
  stage=endpoint==='search'?'Discovering '+payload.provider:'Calling '+payload.route_id
+ if(client)return client.post(endpoint,payload,trace)
  const start=performance.now()
  const res=await fetch('https://agentic.tryproduck.com/api/v1/'+endpoint,{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)})
  trace.push({endpoint,provider:payload.provider,route:payload.route_id,status:res.status,ms:Math.round(performance.now()-start)})
@@ -65,14 +70,14 @@ async function scan(city,trace){
  const md=extra.data?.markdown??extra.markdown
  if(typeof md!=='string'||!md.trim())throw Error()
  first.text=first.text+'\n'+md.slice(0,16000);first.source='Exa + Firecrawl'
- }catch{trace.push({warning:'Page extraction unavailable. Using Exa evidence only.'})}
+ }catch(e){if(client)trace.push({warning:e.message.startsWith('MCP ')?e.message:'MCP extraction failed'});trace.push({warning:'Page extraction unavailable. Using Exa evidence only.'})}
  return rows
 }
 http.createServer(async(req,res)=>{
  const send=(code,x)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(x))}
  if(req.headers.host!==host)return send(403,{})
  if(req.url==='/'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});return res.end(page)}
- if(req.url==='/status')return send(200,{live,remaining,stage,ai:!!model})
+ if(req.url==='/status')return send(200,{transport,live,remaining,stage,ai:!!model})
  if(req.url==='/draft'&&model&&req.method==='POST'&&req.headers.origin==='http://'+host&&req.headers['content-type']==='application/json'){
  try{
  let raw=''
@@ -92,5 +97,5 @@ http.createServer(async(req,res)=>{
  const {city,approved}=JSON.parse(raw)
  if(!approved||typeof city!=='string'||! /^[\p{L} .,'-]{2,70}$/u.test(city))return send(400,{error:'Enter a city or neighbourhood.'})
  const rows=await scan(city,trace);send(200,{rows,trace,remaining})
- }catch(e){send(502,{error:/^(Produck HTTP|Provider declined|No matching|No usable)/.test(e.message)?e.message:'Router request failed. Check connection and response schema.',trace,remaining})}finally{busy=false;stage=''}
-}).listen(port,'127.0.0.1',()=>console.log('Open http://'+host+'  Live mode: '+live))
+ }catch(e){send(502,{error:/^(MCP |Produck HTTP|Provider declined|No matching|No usable)/.test(e.message)?e.message:'Router request failed. Check connection and response schema.',trace,remaining})}finally{busy=false;stage=''}
+}).listen(port,'127.0.0.1',()=>console.log('Open http://'+host+'  '+transport+' live enabled: '+live))
