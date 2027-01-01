@@ -1,8 +1,8 @@
-# DealRadar 2.1 | Direct MCP preview
+# DealRadar 2.1.1 | Direct MCP preview
 
 The new transport uses Streamable HTTP at https://agentic.tryproduck.com/mcp. It is tested against simulated servers only. The attached demo and Toronto evidence are from the 2.0 REST release. They do not verify MCP usage.
 
-1. Run **Check-MCP.cmd** on Windows or **node inspect-mcp.mjs** with PRODUCK_API_KEY in your environment. This sends initialize, initialized and tools/list only. No search or execute calls. Enter the key only at the masked local prompt. Review tool descriptions locally.
+1. Run **Check-MCP.cmd** on Windows or **node inspect-mcp.mjs** with PRODUCK_API_KEY in your environment. This sends initialize, initialized and tools/list only. No search or execute calls. Enter the key only at the masked local prompt. The checker prints tool descriptions on format failure. A PASS only confirms input recognition.
 2. Stop if an input format is unrecognized. Recognition is a compatibility estimate. Check the host's examples before using live mode. Code-only tools require a documented JSON encoding or supported helper syntax. Arbitrary server code is never run locally.
 3. When ready, **Start-MCP.cmd** runs a separate process at http://127.0.0.1:4176/. Alternatively set DEALRADAR_TRANSPORT=MCP, DEALRADAR_LIVE=YES and PORT=4176 in a shell with the key, then run node server.mjs. The button should read Live scan · MCP. It indicates configuration only. Confirming a scan may cost credits.
 4. Review Performance and export the session before refreshing. A full run should have search and execute for Exa and Firecrawl. Replay caches route IDs and still calls both providers. Authentication or schema failures never trigger a REST retry. A partial Exa result can survive extraction failure. Inspect warnings before reporting a full success.

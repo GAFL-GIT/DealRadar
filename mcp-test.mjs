@@ -2,7 +2,10 @@ import assert from 'node:assert/strict'
 import {router,toolArgs} from './mcp.mjs'
 const local=fetch, methods=[]
 Object.assign(process.env,{PORT:'4198',DEALRADAR_TRANSPORT:'MCP',DEALRADAR_LIVE:'YES',PRODUCK_API_KEY:'dummy'})
-const tools=['search','execute'].map(name=>({name,inputSchema:{properties:{code:{type:'string',description:'JSON-encoded object'}}}}))
+const tools=['search','execute'].map(name=>({name,description:name==='search'?'Find API routes':'Run JavaScript to call discovered API routes. Submit an async arrow function. await produck.call({ route_id, body? }) and return the relevant results. produck.search and produck.getRoute are also available.',inputSchema:{required:['code'],additionalProperties:false,properties:{code:{type:'string',minLength:1,maxLength:32000}}}}))
+assert.deepEqual(toolArgs({name:'search',inputSchema:{properties:{code:{type:'string',description:'JSON-encoded object'}}}},{query:'x'}),{code:'{"query":"x"}'})
+const probe={route_id:'demo',body:{query:'a "quote" and a newline\n'}}
+assert.equal(toolArgs(tools[1],probe).code,'async () => { return await produck.call('+JSON.stringify(probe)+'); }')
 assert.throws(()=>toolArgs({...tools[0],inputSchema:{properties:{code:{type:'string'}}}},{query:'x'}))
 assert.deepEqual(toolArgs({inputSchema:{properties:{query:{}}}},{query:'x'}),{query:'x'})
 global.fetch=async(url,opts)=>{
@@ -14,7 +17,10 @@ global.fetch=async(url,opts)=>{
  assert.equal(opts.headers['Mcp-Session-Id'],'test')
  if(!id)return new Response(null,{status:202})
  if(method==='tools/list')return Response.json(reply({tools}))
- const x=JSON.parse(params.arguments.code)
+ const prefix='async () => { return await produck.'+(params.name==='search'?'search':'call')+'('
+ const code=params.arguments.code
+ assert(code.startsWith(prefix)&&code.endsWith('); }'))
+ const x=JSON.parse(code.slice(prefix.length,-4))
  if(params.name==='search'){
   const candidates=[{provider:x.provider,method:'POST',path:x.provider==='exa'?'/search':'/scrape',route_id:x.provider}]
   return Response.json(reply({structuredContent:{candidates}}))

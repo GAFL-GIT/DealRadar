@@ -29,9 +29,14 @@ export function toolArgs(tool,payload){
  if(valid({code:payload})){
   if(props.code.type==='object')return {code:payload}
   const spec=[tool.description,props.code.description].join(' ')
+  const helper=tool.name==='search'?'search':'call'
+  if(props.code.type==='string' && spec.includes('produck.'+helper) && /async\s+arrow\s+function|async\s*\(\s*\)\s*=>/i.test(spec)){
+   const code='async () => { return await produck.'+helper+'('+JSON.stringify(payload)+'); }'
+   if(code.length>(props.code.maxLength??32000))fail('input exceeds code limit')
+   return {code}
+  }
   if(/JSON.stringify\(|JSON[- ]encoded (object|string)|serialized JSON/i.test(spec))return {code:JSON.stringify(payload)}
   // Only synthesize known helper calls. Never evaluate server descriptions locally.
-  const helper=tool.name==='search'?'search':'call'
   for(const prefix of ['produck.','api.','']){
    const fn=prefix+helper
    if(spec.includes('await '+fn+'({')){
@@ -67,12 +72,17 @@ export function router(key){
  async function list(trace=[]){
   if(tools)return tools
   session=version=undefined
-  const init=await rpc('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'DealRadar',version:'2.1'}},trace)
+  const init=await rpc('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'DealRadar',version:'2.1.1'}},trace)
   version=init.protocolVersion
   if(!['2025-03-26','2025-06-18','2025-11-25'].includes(version))fail('unsupported protocol version')
   await rpc('notifications/initialized',{},trace)
   const result=await rpc('tools/list',{},trace)
   const pair=['search','execute'].map(name=>result.tools?.find(t=>t.name===name)??fail('missing '+name))
+  // Some search descriptions omit the syntax documented by the paired execute tool.
+  const execute=pair[1].description??''
+  if(/async arrow function/i.test(execute)&&execute.includes('produck.search')&&execute.includes('produck.call')&&pair[0].inputSchema?.properties?.code?.type==='string'&&!/JSON[- ]encoded|serialized JSON/i.test(pair[0].description??'')){
+   pair[0]={...pair[0],description:(pair[0].description??'')+' [From execute description: async arrow function, produck.search]'}
+  }
   tools=pair
   return tools
  }
