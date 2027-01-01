@@ -9,7 +9,11 @@ DealRadar helps a service team decide what to ask a restaurant before proposing 
 3. Open Proposal, change an assumption and show the effect on estimated gross revenue. Review the draft before sharing.
 4. Open Performance. Explain how reusing routes avoids discovery while still making fresh provider calls.
 
-## How Produck helps
+## Direct Produck MCP integration
+
+DealRadar 2.1.1 asks Produck to discover Exa search, then executes it to find restaurant websites. It discovers Firecrawl scrape and executes it on the first candidate to collect additional evidence. In the [Toronto MCP run](evidence/toronto-mcp.json), all four tool requests returned HTTP 200. The scan returned three candidates in 9.763 seconds, including initialization. The app keeps Exa results if extraction fails and never automatically retries a paid request over REST.
+
+## Earlier REST comparison and demo
 
 In a Toronto trial, DealRadar used Produck to find Exa search and Firecrawl scrape routes. Replay reused the route identifiers and made fresh provider calls. Both runs returned three candidates. All six requests recorded HTTP 200.
 

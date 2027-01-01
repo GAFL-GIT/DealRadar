@@ -1,0 +1,64 @@
+[
+  {
+    "transport": "MCP",
+    "city": "Toronto",
+    "trace": [
+      {
+        "transport": "MCP",
+        "endpoint": "initialize",
+        "status": 200,
+        "ms": 376
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "notifications/initialized",
+        "status": 202,
+        "ms": 185
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "tools/list",
+        "status": 200,
+        "ms": 232
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "tools/call",
+        "tool": "search",
+        "provider": "exa",
+        "status": 200,
+        "ms": 2037
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "tools/call",
+        "tool": "execute",
+        "route": "exa:post:/search",
+        "status": 200,
+        "ms": 3394
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "tools/call",
+        "tool": "search",
+        "provider": "firecrawl",
+        "status": 200,
+        "ms": 1297
+      },
+      {
+        "warning": "Selected Firecrawl /scrape"
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "tools/call",
+        "tool": "execute",
+        "route": "firecrawl:post:/scrape",
+        "status": 200,
+        "ms": 2209
+      }
+    ],
+    "ms": 9763,
+    "count": 3,
+    "label": "Discovery"
+  }
+]

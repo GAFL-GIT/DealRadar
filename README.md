@@ -1,6 +1,12 @@
-# DealRadar 2.1.1 | Direct MCP preview
+# DealRadar 2.1.1 | Direct Produck MCP
 
-The new transport uses Streamable HTTP at https://agentic.tryproduck.com/mcp. It is tested against simulated servers only. The attached demo and Toronto evidence are from the 2.0 REST release. They do not verify MCP usage.
+DealRadar helps reviewers distinguish a documented restaurant service constraint from an unanswered question. It uses Produck to discover and execute Exa search and Firecrawl page extraction. Review the evidence before drafting a proposal.
+
+## Live MCP evidence
+
+The [Toronto session](evidence/toronto-mcp.json) recorded three candidates in 9.763 s. The client used Streamable HTTP at https://agentic.tryproduck.com/mcp. Both search calls and both execute calls returned HTTP 200. Firecrawl selected POST /scrape. This is a single discovery run. No MCP replay timing is claimed. Run `node verify.mjs` offline to check both exports. The video and historical comparisons below are from the earlier REST implementation.
+
+## Start MCP mode with Node.js 24
 
 1. Run **Check-MCP.cmd** on Windows or **node inspect-mcp.mjs** with PRODUCK_API_KEY in your environment. This sends initialize, initialized and tools/list only. No search or execute calls. Enter the key only at the masked local prompt. The checker prints tool descriptions on format failure. A PASS only confirms input recognition.
 2. Stop if an input format is unrecognized. Recognition is a compatibility estimate. Check the host's examples before using live mode. Code-only tools require a documented JSON encoding or supported helper syntax. Arbitrary server code is never run locally.

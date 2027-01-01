@@ -14,3 +14,18 @@ for(const [label,n] of [['Discovery',4],['Route replay',2]]){
  if(n===2) assert.deepEqual(r.trace.filter(x=>x.cached).map(x=>x.cached),routes)
  console.log(label,r.ms,'ms',n,'requests')
 }
+
+const [mcp]=JSON.parse(readFileSync(new URL('evidence/toronto-mcp.json',import.meta.url)))
+assert.equal(mcp.transport,'MCP')
+assert.equal(mcp.city,'Toronto')
+assert.equal(mcp.label,'Discovery')
+assert.equal(mcp.count,3)
+assert(!mcp.trace.some(t=>t.failed))
+assert.deepEqual(mcp.trace.filter(t=>t.endpoint).map(t=>[t.endpoint,t.status]),[
+ ['initialize',200],['notifications/initialized',202],['tools/list',200],
+ ...Array.from({length:4},()=>['tools/call',200])
+])
+assert.deepEqual(mcp.trace.filter(t=>t.tool).map(t=>[t.tool,t.provider??t.route]),[
+ ['search','exa'],['execute',routes[0]],['search','firecrawl'],['execute',routes[1]]
+])
+console.log('MCP discovery',mcp.ms,'ms',mcp.count,'candidates')
