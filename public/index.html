@@ -1,16 +1,16 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>DealRadar 2.1 | Restaurant intelligence</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>DealRadar 2.1.1 | Restaurant intelligence</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#132e30;font:15px/1.5 system-ui,sans-serif}header{background:#092e32;color:white}nav,main{max-width:1260px;margin:auto;padding:18px 32px}main{padding-top:30px}nav,.row,.tabs,.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav,.row{justify-content:space-between}nav strong{font-size:22px;letter-spacing:-1px}nav i{color:#b8ffbc;font-style:normal}small,.tag,summary{font-size:12px;font-weight:650}nav small{color:#bcdfd9}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.6px}h2{letter-spacing:-.7px}p,small{color:#52676b}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #d4dfde;background:white;padding:10px 14px;border-radius:10px;max-width:100%}button,summary,select{cursor:pointer}button:hover,button:focus-visible{outline:2px solid #39aa91}button:disabled{opacity:.6;cursor:default}.primary,.on{background:#0b605b;color:white;border-color:transparent}button{font-weight:600;font-size:14px}nav button{background:#184347;color:white;border:none}.tabs{gap:6px;margin:18px 0;border-bottom:1px solid #d4dfde}.tabs button{border:none;background:none;color:#53676a;border-radius:0;padding:12px}.tabs .on{color:#00675d;border-bottom:3px solid}.grid,.stats{display:grid;gap:18px;grid-template-columns:minmax(0,41fr) minmax(0,59fr);align-items:start}.stats{grid-template-columns:repeat(4,1fr);margin:18px 0;align-items:stretch}article,.stat,details{border:1px solid #dce4e3;border-radius:17px;background:white;padding:22px;box-shadow:0 3px 6px #133c3704;overflow-wrap:anywhere}.stat{padding:16px 20px}.stat b{display:block;font-size:26px;letter-spacing:-1px}.stat:last-child{background:#0d3c40;color:#b3ffcb}.stat:last-child small{color:#dfefed}.tag{display:inline-block;padding:5px 10px;background:#e2f5ed;color:#12634f;border-radius:8px}.amber{background:#fff0d5;color:#84440a}.gray{color:#59676e;background:#edf1f4}.map{position:relative;overflow:hidden;margin:-22px -22px 14px;background:#e4eee7}.map svg{display:block;width:100%}.pin{position:absolute;transform:translate(-50%,-50%);border:3px solid white;border-radius:50%;background:#0d4742;color:white;padding:0;width:34px;height:34px;box-shadow:0 2px 7px #152d3650}.pin.on{background:#e95728;box-shadow:0 0 0 8px #e9572826}.item{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;padding:13px 10px;margin-top:7px}.item.on{color:#114843;border-color:#88bfb0;background:#edf9f4}.item small{display:block;font-weight:400}.num{background:#e1ebe9;border-radius:9px;padding:7px 11px}.item.on .num{background:#0b605b;color:white}.signal{border-top:1px solid #e4ebea;padding:14px 0}.signal p{font-size:14px;margin:7px 0 0}.tint{padding:18px;background:#eaf4f1;border-radius:12px;margin:12px 0}.tint p{margin:0;color:#214f4b}a{color:#08645b}details{margin:16px 0}summary{font-size:15px}textarea{width:100%;min-height:165px;margin:10px 0}label{display:block;font-size:14px;margin:10px 0}label input{display:block;width:100%}.track{height:12px;background:#edf3f1;border-radius:8px;overflow:hidden;margin:10px 0 20px}.fill{background:#13957a;height:100%}.bar{display:flex;height:30px;margin:8px 0 18px}.bar span{display:block}.metric{font-size:40px;letter-spacing:-2px}#status{font-size:14px;color:#335755;margin-top:8px}dialog{width:min(95%,530px);color:inherit;border:none;padding:26px;border-radius:18px}dialog::backdrop{background:#05232999}.wide{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:14px;border-bottom:1px solid #dae6e5}th{font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{margin:24px 0;color:#597171;font-size:13px}
 @media(max-width:850px){.grid{grid-template-columns:100%}.stats{grid-template-columns:1fr 1fr;gap:9px}main,nav{padding:15px}.stat{padding:13px}.tabs button{padding:10px 5px;font-size:13px}nav small{display:none}.tools input{min-width:0;flex:1}.tabs{gap:9px}.tools{gap:7px}.tools button{padding:10px}.map svg{max-height:300px}.grid>*{min-width:0}}
 @media print{header,.tabs,.stats,.tools,button,select,details,aside,footer,#status,.hide{display:none!important}.grid{display:block}body{background:white}article{border:none}textarea{display:none}}
 </style>
-<header><nav><strong><i>◎</i> DealRadar <i>2.1</i></strong><small>RESTAURANT INTELLIGENCE</small><div class=tools><small id=mode>Offline</small><button onclick="el('manual').showModal()">＋ Add audit</button></div></nav></header>
+<header><nav><strong><i>◎</i> DealRadar <i>2.1.1</i></strong><small>RESTAURANT INTELLIGENCE</small><div class=tools><small id=mode>Offline</small><button onclick="el('manual').showModal()">＋ Add audit</button></div></nav></header>
 <main>
 <div class=row><div><small>PROSPECT RESEARCH &nbsp; / &nbsp; WORKSPACE</small><h1>Opportunity desk</h1></div><div class=tools><input id=city value=Toronto size=17 maxlength=70 aria-label=Market><button class=primary id=live disabled>Live scan</button></div></div>
 <div class=row><select id=set aria-label="Evidence set"><option>Toronto · Published excerpts</option><option>Practice · Fictional</option><option>Manual audits</option><option>Live results</option></select><div id=status role=status>Curated website excerpts · No live requests</div></div>
 <div class=stats id=stats></div>
 <div class=tabs id=tabs></div><div id=view></div>
-<footer>DealRadar 2.1 &nbsp; / &nbsp; Local session only. Export before refreshing. No automated outreach.</footer>
+<footer>DealRadar 2.1.1 &nbsp; / &nbsp; Local session only. Export before refreshing. No automated outreach.</footer>
 </main>
 <dialog id=manual><form id=form><div class=row><h2>Add evidence</h2><button type=button onclick="el('manual').close()">Close</button></div><label>Restaurant<input id=name required maxlength=90></label><label>Public source<input id=url type=url pattern="https://.+" required placeholder="https://…"></label><label>Public statements only<textarea id=text required maxlength=16000></textarea></label><button class=primary>Analyze locally</button></form></dialog>
 <script>
@@ -35,66 +35,99 @@ function analyze(name,url,text){
  return {name:name.replace(/^contact( us)?\s*[-–—|]\s*/i,''),url,hits,score,group}
 }
 function node(parent,tag,text,cls){let n=document.createElement(tag);n.textContent=text||'';if(cls)n.className=cls;parent.append(n);return n}
-const reference=
-[
+const reference=[
   {
-    "label": "Cold discovery",
+    "transport": "MCP",
+    "city": "Toronto",
     "trace": [
       {
-        "endpoint": "search",
-        "provider": "exa",
-        "status": 200,
-        "ms": 2150
+        "cached": "exa:post:/search"
       },
       {
-        "endpoint": "call",
+        "transport": "MCP",
+        "endpoint": "tools/call",
+        "tool": "execute",
         "route": "exa:post:/search",
         "status": 200,
-        "ms": 2755
+        "ms": 2973
       },
       {
-        "endpoint": "search",
+        "cached": "firecrawl:post:/scrape"
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "tools/call",
+        "tool": "execute",
+        "route": "firecrawl:post:/scrape",
+        "status": 200,
+        "ms": 2155
+      }
+    ],
+    "ms": 5190,
+    "count": 3,
+    "label": "Route replay"
+  },
+  {
+    "transport": "MCP",
+    "city": "Toronto",
+    "trace": [
+      {
+        "transport": "MCP",
+        "endpoint": "initialize",
+        "status": 200,
+        "ms": 376
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "notifications/initialized",
+        "status": 202,
+        "ms": 185
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "tools/list",
+        "status": 200,
+        "ms": 232
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "tools/call",
+        "tool": "search",
+        "provider": "exa",
+        "status": 200,
+        "ms": 2037
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "tools/call",
+        "tool": "execute",
+        "route": "exa:post:/search",
+        "status": 200,
+        "ms": 3394
+      },
+      {
+        "transport": "MCP",
+        "endpoint": "tools/call",
+        "tool": "search",
         "provider": "firecrawl",
         "status": 200,
-        "ms": 2327
+        "ms": 1297
       },
       {
         "warning": "Selected Firecrawl /scrape"
       },
       {
-        "endpoint": "call",
+        "transport": "MCP",
+        "endpoint": "tools/call",
+        "tool": "execute",
         "route": "firecrawl:post:/scrape",
         "status": 200,
-        "ms": 4054
+        "ms": 2209
       }
     ],
-    "ms": 11468,
-    "count": 3
-  },
-  {
-    "label": "Route replay",
-    "trace": [
-      {
-        "cached": "exa/search"
-      },
-      {
-        "endpoint": "call",
-        "route": "exa:post:/search",
-        "status": 200,
-        "ms": 2761
-      },
-      {
-        "cached": "firecrawl/v1/scrape"
-      },
-      {
-        "endpoint": "call",
-        "route": "firecrawl:post:/scrape",
-        "status": 200,
-        "ms": 1939
-      }
-    ],
-    "ms": 4780,
-    "count": 3
+    "ms": 9763,
+    "count": 3,
+    "label": "Discovery"
   }
 ];const sets=[[
 ['Lee Restaurant','https://leerestaurant.com/contact-us/','Online through OpenTable or by telephone.\nplease email events@susur.com for parties of 12 or more','497 Richmond St W',78,74],
@@ -122,7 +155,7 @@ function map(p){
 function render(){
  el('tabs').replaceChildren();pages.forEach((t,i)=>btn(el('tabs'),t,()=>go(i),page===i?'on':''))
  let list=current(),d=pick(),stats=el('stats');stats.replaceChildren();view.replaceChildren()
- for(let [k,v] of [['Businesses',list.length],['Review signals',list.filter(x=>x.score).length],['Group enquiries',list.filter(x=>x.group).length],['1.1 benchmark · time saved','58.32%']]){
+ for(let [k,v] of [['Businesses',list.length],['Review signals',list.filter(x=>x.score).length],['Group enquiries',list.filter(x=>x.group).length],['MCP · Toronto time saved','46.84%']]){
  const a=node(stats,'div','','stat');node(a,'small',k);node(a,'b',String(v))}
  if(page===3)return performanceView()
  if(!d){node(view,'article',el('set').selectedIndex===2?'Choose Add audit to enter a public statement.':'No live results yet. Use the local live server or switch to published excerpts.');return}
@@ -174,21 +207,21 @@ function proposal(p,d){
  calc()
 }
 function performanceView(){
- const p=node(view,'article');node(p,'small','EXPORTED TRACE · DEALRADAR 1.1 · TORONTO · SINGLE PAIR')
+ const p=node(view,'article');node(p,'small','EXPORTED TRACE · MCP 2.1.1 · TORONTO · SINGLE PAIR')
  node(p,'h2','Route reuse benchmark')
- const [cold,warm]=reference
+ const [warm,cold]=reference
  node(p,'b',((cold.ms-warm.ms)/1000).toFixed(3)+' s saved','metric')
- node(p,'p','Two discovery requests avoided. Provider response times also changed. This measures route caching only.')
+ node(p,'p','Two discovery requests avoided. Provider response times also changed. Replay also skipped MCP setup.')
  node(p,'small','🟩 Discovery     🟦 Provider calls     ⬜ Other elapsed time')
- for(let x of reference){
+ for(let x of [cold,warm]){
  const r=row(p);node(r,'b',x.label);node(r,'b',x.ms+' ms · '+x.count+' candidates')
  const bar=node(p,'div','','bar')
  let other=x.ms
- for(let [ep,color] of [['search','#189e7b'],['call','#337cc1'],['other','#d5dfe6']]){
- let ms=ep==='other'?other:x.trace.filter(t=>t.endpoint===ep).reduce((n,t)=>n+t.ms,0);other-=ms;let s=node(bar,'span');s.style.width=ms/cold.ms*100+'%';s.style.background=color;s.title=ms+' ms'}
+ for(let [ep,color] of [['search','#189e7b'],['execute','#337cc1'],['other','#d5dfe6']]){
+ let ms=ep==='other'?other:x.trace.filter(t=>t.tool===ep).reduce((n,t)=>n+t.ms,0);other-=ms;let s=node(bar,'span');s.style.width=ms/cold.ms*100+'%';s.style.background=color;s.title=ms+' ms'}
  trace(p,x)
  }
- btn(p,'Save original benchmark',()=>save('benchmark.json',reference))
+ btn(p,'Save original benchmark',()=>save('toronto-mcp-pair.json',reference))
  node(p,'h2','Current session')
  if(!runs.length)node(p,'p','No live scans in this tab.')
  for(let x of runs){node(p,'b',x.label+' · '+x.city+' · '+x.ms+' ms');trace(p,x)}

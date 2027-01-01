@@ -16,7 +16,7 @@ The [Toronto trace](evidence/toronto-mcp-pair.json) shows a cold start followed 
 
 Elapsed time fell by 4.573 s (46.84%) in this pair. DealRadar reused both route IDs and called Exa and Firecrawl again. All six tool calls returned HTTP 200. Setup and discovery account for 4.127 s of the difference. Execution time and other overhead also varied. Candidate identities and billing are absent from these traces.
 
-Run `node verify.mjs` offline to check replay against the [original scan](evidence/toronto-mcp.json). The video and historical comparisons below cover the earlier REST implementation.
+Run `node verify.mjs` offline to check replay against the [original scan](evidence/toronto-mcp.json). The [captioned demo](DealRadar-Final.mp4) uses curated examples and these recorded MCP timings.
 
 ## Start MCP mode with Node.js 24
 
@@ -45,7 +45,7 @@ Run node test.mjs and node review-test.mjs separately from DealRadar. Historical
 
 ## Toronto benchmark
 
-See [the demo](DealRadar-Final.mp4) and [the submission summary](submission.md). Run `node verify.mjs` to check the exported 2.0 trace offline. The dashboard's 58.32% figure refers to the older 1.1 example.
+See [the demo](DealRadar-Final.mp4) and [the submission summary](submission.md). Run `node verify.mjs` to check the exported 2.0 trace offline. The table below covers earlier REST runs.
 
 | Version | Discovery | Replay | Requests | Candidates per run |
 |---|---:|---:|---:|---:|
